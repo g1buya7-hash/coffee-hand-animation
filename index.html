@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Almost Touch — Coffee Shop</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px; background:#171a22; color:#f5eee4; font-family:Georgia,serif; }
+  .wrap { width:min(100%,1000px); }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:16px; margin:0 0 12px; }
+  h1 { font-size:clamp(18px,3vw,25px); font-weight:normal; letter-spacing:.06em; margin:0; }
+  .hint { color:#b9b4b2; font:12px/1.4 system-ui,sans-serif; }
+  .frame { overflow:hidden; border:1px solid #6c6870; border-radius:12px; box-shadow:0 20px 70px #0008; background:#e8ad70; }
+  svg { display:block; width:100%; height:auto; }
+  .scene { transform-origin:center; }
+  .warm-cool { animation:cool 12s linear forwards; }
+  @keyframes cool { 0%,35% { fill:#f1bd82; } 60% { fill:#8d91ad; } 100% { fill:#172b52; } }
+  .roomwash { animation:wash 12s linear forwards; }
+  @keyframes wash { 0%,35% { opacity:0; } 100% { opacity:.42; } }
+  .girl-reach { transform-origin:337px 345px; animation:reach 12s ease-in-out forwards; }
+  @keyframes reach { 0%,12% { transform:rotate(0); } 37% { transform:rotate(-13deg); } 48% { transform:rotate(-13deg); } 67% { transform:rotate(1deg); } 100% { transform:rotate(1deg); } }
+  .boy-pull { transform-origin:600px 347px; animation:pull 12s ease-in-out forwards; }
+  @keyframes pull { 0%,37% { transform:translateX(0); } 44% { transform:translateX(55px) rotate(-5deg); } 100% { transform:translateX(55px) rotate(-5deg); } }
+  .girl-face { animation:face 12s ease-in-out forwards; }
+  @keyframes face { 0%,55% { transform:translateY(0); } 72%,100% { transform:translateY(7px); } }
+  .steam { animation:steam 3s ease-in-out infinite; transform-origin:center; }
+  @keyframes steam { 0%,100% { opacity:.3; transform:translateY(3px); } 50% { opacity:.8; transform:translateY(-5px); } }
+  .grain { opacity:.12; mix-blend-mode:multiply; }
+  .caption { text-align:center; margin-top:10px; color:#c7c1c0; font:12px system-ui,sans-serif; }
+  button { border:1px solid #77717c; background:#292d38; color:#f5eee4; border-radius:7px; padding:8px 13px; cursor:pointer; font:13px system-ui,sans-serif; }
+  button:hover { background:#3b4050; }
+  .paused * { animation-play-state:paused !important; }
+  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><h1>ALMOST TOUCH</h1><button id="replay">↻ Replay</button></div>
+  <div class="frame" id="frame">
+    <svg viewBox="0 0 960 540" role="img" aria-label="A hand-drawn 2D scene in a coffee shop. A girl reaches for a boy's hand, he pulls away, and the scene turns deep blue.">
+      <defs>
+        <linearGradient id="window" x2="0" y2="1"><stop stop-color="#f9d6a0"/><stop offset="1" stop-color="#c77d5e"/></linearGradient>
+        <linearGradient id="table" x2="0" y2="1"><stop stop-color="#9a624b"/><stop offset="1" stop-color="#603e3c"/></linearGradient>
+        <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+        <pattern id="paper" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r=".7" fill="#402d35"/></pattern>
+      </defs>
+      <g class="scene">
+        <rect width="960" height="540" class="warm-cool"/>
+        <rect x="0" y="0" width="960" height="300" fill="url(#window)" opacity=".7"/>
+        <rect x="65" y="35" width="830" height="245" rx="5" fill="#f8d8ad" stroke="#6f4b46" stroke-width="9"/>
+        <path d="M480 37V278 M67 158H893" stroke="#80564d" stroke-width="7" opacity=".8"/>
+        <circle cx="170" cy="100" r="42" fill="#f7d28a" opacity=".65" filter="url(#soft)"/>
+        <path d="M75 270 Q160 220 260 270 T450 265 T660 265 T890 265" fill="none" stroke="#b56f60" stroke-width="5" opacity=".5"/>
+        <rect y="300" width="960" height="240" fill="#b47a5a"/>
+        <rect y="370" width="960" height="170" fill="url(#table)" opacity=".65"/>
+        <path d="M0 376 Q240 365 480 378 T960 372" fill="none" stroke="#704b43" stroke-width="5"/>
+        <!-- café lamp -->
+        <path d="M800 0V62" stroke="#614b48" stroke-width="5"/><path d="M750 65 Q800 28 850 65 L832 90H768Z" fill="#e9a85f" stroke="#654b48" stroke-width="4"/>
+        <ellipse cx="800" cy="94" rx="54" ry="12" fill="#ffe0a2" opacity=".45" filter="url(#soft)"/>
+        <!-- girl -->
+        <path d="M190 540 Q195 405 252 365 Q290 340 350 370 Q405 400 410 540Z" fill="#a94f4a" stroke="#3d3439" stroke-width="6"/>
+        <path d="M225 390 Q198 335 220 260 Q239 192 310 193 Q382 199 390 280 Q400 350 357 385Z" fill="#302b35" stroke="#332c36" stroke-width="7"/>
+        <g class="girl-face">
+          <ellipse cx="310" cy="286" rx="58" ry="75" fill="#e7ad89" stroke="#44343a" stroke-width="5"/>
+          <path d="M253 273 Q252 206 315 211 Q373 211 371 277 Q344 246 310 249 Q282 251 253 273Z" fill="#302b35"/>
+          <path d="M277 291 q9 -7 17 0 M326 291 q9 -7 17 0" fill="none" stroke="#44343a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M309 304 q-3 8 2 9" fill="none" stroke="#9b625d" stroke-width="3"/>
+          <path d="M297 326 q13 8 26 -1" fill="none" stroke="#9c5b5b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M270 311 q-10 6 -3 13 M350 311 q10 6 3 13" fill="none" stroke="#d27d78" stroke-width="5" opacity=".5"/>
+        </g>
+        <!-- boy -->
+        <path d="M555 540 Q560 410 615 370 Q670 335 733 375 Q790 415 800 540Z" fill="#526b79" stroke="#34343c" stroke-width="6"/>
+        <path d="M590 260 Q595 190 680 190 Q760 194 765 275 L750 370 Q710 410 620 380 Q585 340 590 260Z" fill="#282b34" stroke="#33313a" stroke-width="7"/>
+        <ellipse cx="682" cy="285" rx="58" ry="72" fill="#dca487" stroke="#40343b" stroke-width="5"/>
+        <path d="M624 266 Q630 201 692 211 Q750 215 747 273 Q710 244 675 248 Q646 250 624 266Z" fill="#282b34"/>
+        <path d="M650 288 q9 -5 17 0 M697 288 q9 -5 17 0" fill="none" stroke="#40343b" stroke-width="4" stroke-linecap="round"/>
+        <path d="M677 319 q13 2 24 -3" fill="none" stroke="#985d59" stroke-width="3"/>
+        <!-- arms and hands -->
+        <path d="M350 375 Q395 395 430 420 L493 435" fill="none" stroke="#a94f4a" stroke-width="43" stroke-linecap="round"/>
+        <g class="girl-reach">
+          <path d="M337 355 Q390 380 443 414 Q475 434 515 430" fill="none" stroke="#e7ad89" stroke-width="27" stroke-linecap="round"/>
+          <path d="M500 430 Q518 421 531 426 Q540 430 533 437 Q552 432 555 440 Q555 447 536 448 Q550 452 542 459 Q533 465 516 453 Q500 449 493 442Z" fill="#e7ad89" stroke="#574047" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M514 435 Q524 439 532 438" fill="none" stroke="#9b625d" stroke-width="2"/>
+        </g>
+        <path d="M610 365 Q590 386 568 410" fill="none" stroke="#526b79" stroke-width="43" stroke-linecap="round"/>
+        <g class="boy-pull">
+          <path d="M610 365 Q585 389 560 414" fill="none" stroke="#dca487" stroke-width="27" stroke-linecap="round"/>
+          <path d="M562 412 Q548 407 538 414 Q532 421 543 426 Q529 425 528 434 Q531 441 549 438 Q536 447 545 453 Q556 457 568 442 Q581 431 578 421Z" fill="#dca487" stroke="#574047" stroke-width="4" stroke-linejoin="round"/>
+        </g>
+        <!-- table and coffee -->
+        <path d="M0 455 Q250 443 480 455 T960 450V540H0Z" fill="#704b43" opacity=".75"/>
+        <ellipse cx="470" cy="463" rx="55" ry="13" fill="#4b3435" opacity=".35"/>
+        <path d="M426 414 Q470 400 514 414 L505 455 Q470 469 435 455Z" fill="#f2e4d0" stroke="#564047" stroke-width="4"/>
+        <path d="M514 423 Q548 417 543 441 Q538 456 507 449" fill="none" stroke="#f2e4d0" stroke-width="9"/>
+        <ellipse cx="470" cy="414" rx="44" ry="11" fill="#6b4237"/>
+        <path class="steam" d="M453 395 Q442 382 454 371 M475 393 Q463 379 478 364 M492 395 Q485 381 498 374" fill="none" stroke="#fff0d7" stroke-width="4" stroke-linecap="round"/>
+        <rect class="roomwash" width="960" height="540" fill="#152b59"/>
+        <rect class="grain" width="960" height="540" fill="url(#paper)"/>
+        <!-- rough sketch accents -->
+        <path d="M185 540 Q185 405 249 363 M407 540 Q401 411 354 371 M557 540 Q563 414 615 370 M799 540 Q788 415 733 375" fill="none" stroke="#302c38" stroke-width="2.5" opacity=".45"/>
+      </g>
+    </svg>
+  </div>
+  <div class="caption">12-second hand-drawn mood study · warm café light slowly falls into deep blue</div>
+</main>
+<script>
+const frame = document.getElementById('frame');
+const replay = document.getElementById('replay');
+replay.addEventListener('click', () => {
+  frame.classList.remove('paused');
+  const svg = frame.querySelector('svg');
+  svg.style.display = 'none';
+  void svg.offsetWidth;
+  svg.style.display = 'block';
+});
+frame.addEventListener('click', () => frame.classList.toggle('paused'));
+</script>
+</body>
+</html>
